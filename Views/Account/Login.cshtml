@@ -1,0 +1,92 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="page-section" id="login">
+    <div class="container">
+
+        <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0">
+            Login
+        </h2>
+
+        <div class="divider-custom">
+            <div class="divider-custom-line"></div>
+
+            <div class="divider-custom-icon">
+                <i class="fas fa-user"></i>
+            </div>
+
+            <div class="divider-custom-line"></div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-xl-5">
+
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="alert alert-danger">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+
+                <form asp-controller="Account"
+                      asp-action="Login"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-floating mb-3">
+                        <input class="form-control"
+                               id="email"
+                               name="email"
+                               type="email"
+                               placeholder="name@example.com"
+                               autocomplete="email"
+                               required />
+
+                        <label for="email">Email address</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input class="form-control"
+                               id="password"
+                               name="password"
+                               type="password"
+                               placeholder="Password"
+                               autocomplete="current-password"
+                               required />
+
+                        <label for="password">Password</label>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input"
+                               id="rememberMe"
+                               name="rememberMe"
+                               type="checkbox"
+                               value="true" />
+
+                        <label class="form-check-label" for="rememberMe">
+                            Remember me
+                        </label>
+                    </div>
+
+                    <div class="d-grid gap-3">
+                        <button class="btn btn-primary btn-xl"
+                                type="submit">
+                            Login
+                        </button>
+
+                        <a class="btn btn-outline-primary btn-xl"
+                           asp-controller="Account"
+                           asp-action="Register">
+                            Register
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>
