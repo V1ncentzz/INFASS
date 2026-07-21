@@ -22,26 +22,14 @@
         <div class="row justify-content-center">
             <div class="col-lg-6 col-xl-5">
 
-                @if (ViewBag.ErrorMessage != null)
-                {
-                    <div class="alert alert-danger">
-                        @ViewBag.ErrorMessage
-                    </div>
-                }
-
-                <form asp-controller="Account"
-                      asp-action="Register"
-                      method="post">
-
-                    @Html.AntiForgeryToken()
+                <form id="registerForm"
+                      onsubmit="showRegisterData(event)">
 
                     <div class="form-floating mb-3">
                         <input class="form-control"
                                id="fullName"
-                               name="fullName"
                                type="text"
                                placeholder="Full name"
-                               autocomplete="name"
                                required />
 
                         <label for="fullName">Full name</label>
@@ -50,10 +38,8 @@
                     <div class="form-floating mb-3">
                         <input class="form-control"
                                id="email"
-                               name="email"
                                type="email"
                                placeholder="name@example.com"
-                               autocomplete="email"
                                required />
 
                         <label for="email">Email address</label>
@@ -62,11 +48,9 @@
                     <div class="form-floating mb-3">
                         <input class="form-control"
                                id="password"
-                               name="password"
                                type="password"
                                placeholder="Password"
                                minlength="8"
-                               autocomplete="new-password"
                                required />
 
                         <label for="password">Password</label>
@@ -75,11 +59,9 @@
                     <div class="form-floating mb-4">
                         <input class="form-control"
                                id="confirmPassword"
-                               name="confirmPassword"
                                type="password"
                                placeholder="Confirm password"
                                minlength="8"
-                               autocomplete="new-password"
                                required />
 
                         <label for="confirmPassword">
@@ -107,31 +89,22 @@
     </div>
 </section>
 
-@section Scripts{
-    <script>
+<script>
+    function showRegisterData(event) {
+        event.preventDefault();
 
-        $(document).ready(function () {
+        const fullName = document.getElementById("fullName").value;
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
 
-            $("#registerForm").submit(function (e) {
-
-                e.preventDefault();
-
-                var fullname = $("#fullname").val();
-                var email = $("#email").val();
-                var password = $("#password").val();
-                var confirmPassword = $("#confirmPassword").val();
-
-                alert(
-                    "Successfully Registered!\n\n" +
-                    "Name: " + fullname +
-                    "\nEmail: " + email +
-                    "\nPassword: " + password +
-                    "\nConfirm Password: " + confirmPassword
-                );
-
-            });
-
-        });
-
-    </script>
-}
+        alert(
+            "Successfully Registered!\n\n" +
+            "Full Name: " + fullName +
+            "\nEmail: " + email +
+            "\nPassword: " + password +
+            "\nConfirm Password: " + confirmPassword
+        );
+    }
+</script>
