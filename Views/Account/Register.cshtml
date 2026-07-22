@@ -1,4 +1,4 @@
-﻿@{
+﻿@* @{
     ViewData["Title"] = "Register";
 }
 
@@ -107,4 +107,164 @@
             "\nConfirm Password: " + confirmPassword
         );
     }
-</script>
+</script> *@
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<section class="page-section" id="register">
+    <div class="container">
+
+        <h2 class="page-section-heading text-center text-uppercase text-secondary mb-0">
+            Register
+        </h2>
+
+        <div class="divider-custom">
+            <div class="divider-custom-line"></div>
+
+            <div class="divider-custom-icon">
+                <i class="fas fa-user-plus"></i>
+            </div>
+
+            <div class="divider-custom-line"></div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-xl-5">
+
+                <form id="registerForm"
+                      asp-controller="Account"
+                      asp-action="Register"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-floating mb-3">
+                        <input class="form-control"
+                               id="fullName"
+                               name="FullName"
+                               type="text"
+                               placeholder="Full name"
+                               required />
+
+                        <label for="fullName">Full name</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input class="form-control"
+                               id="email"
+                               name="Email"
+                               type="email"
+                               placeholder="name@example.com"
+                               required />
+
+                        <label for="email">Email address</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input class="form-control"
+                               id="password"
+                               name="Password"
+                               type="password"
+                               placeholder="Password"
+                               minlength="8"
+                               required />
+
+                        <label for="password">Password</label>
+                    </div>
+
+                    <div class="form-floating mb-4">
+                        <input class="form-control"
+                               id="confirmPassword"
+                               name="ConfirmPassword"
+                               type="password"
+                               placeholder="Confirm password"
+                               minlength="8"
+                               required />
+
+                        <label for="confirmPassword">
+                            Confirm password
+                        </label>
+                    </div>
+
+                    <div class="d-grid gap-3">
+                        <button class="btn btn-primary btn-xl"
+                                id="registerButton"
+                                type="submit">
+                            Create Account
+                        </button>
+
+                        <a class="btn btn-outline-secondary btn-xl"
+                           asp-controller="Account"
+                           asp-action="Login">
+                            Back to Login
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+
+            $("#registerForm").submit(function(event) {
+
+                event.preventDefault();
+
+                const registerButton = $("#registerButton");
+
+                registerButton.prop("disabled", true);
+                registerButton.text("Creating Account...");
+
+                $.ajax({
+                    url: '@Url.Action("Register", "Account")',
+                    type: 'POST',
+                    data: $("#registerForm").serialize(),
+
+                    success: function(response) {
+
+                        if (response.success) {
+
+                            alert(
+                                response.message + "\n\n" +
+                                "Full Name: " + response.fullName +
+                                "\nEmail: " + response.email +
+                                "\nPassword: " + response.password +
+                                "\nConfirm Password: " + response.confirmPassword +
+                                "\n\nSQL Statement:\n" + response.sql
+                            );
+
+                            $("#registerForm")[0].reset();
+
+                        } else {
+
+                            alert(response.message);
+                        }
+                    },
+
+                    error: function(xhr) {
+
+                        console.log(xhr.responseText);
+
+                        alert(
+                            "Registration failed.\n\n" +
+                            "Status code: " + xhr.status
+                        );
+                    },
+
+                    complete: function() {
+
+                        registerButton.prop("disabled", false);
+                        registerButton.text("Create Account");
+                    }
+                });
+            });
+        });
+    </script>
+}

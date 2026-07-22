@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using infass.Models;
+using Microsoft.AspNetCore.Mvc;
 
 namespace YourProjectName.Controllers
 {
@@ -38,32 +39,44 @@ namespace YourProjectName.Controllers
             return View();
         }
 
-        // Process Register form
+        // Process AJAX Register form
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Register(
-            string fullName,
-            string email,
-            string password,
-            string confirmPassword)
+        public IActionResult Register(User user)
         {
-            if (string.IsNullOrWhiteSpace(fullName) ||
-                string.IsNullOrWhiteSpace(email) ||
-                string.IsNullOrWhiteSpace(password))
+            if (string.IsNullOrWhiteSpace(user.FullName) ||
+                string.IsNullOrWhiteSpace(user.Email) ||
+                string.IsNullOrWhiteSpace(user.Password) ||
+                string.IsNullOrWhiteSpace(user.ConfirmPassword))
             {
-                ViewBag.ErrorMessage = "Please complete all fields.";
-                return View();
+                return Json(new
+                {
+                    success = false,
+                    message = "Please complete all fields."
+                });
             }
 
-            if (password != confirmPassword)
+            if (user.Password != user.ConfirmPassword)
             {
-                ViewBag.ErrorMessage = "Passwords do not match.";
-                return View();
+                return Json(new
+                {
+                    success = false,
+                    message = "Passwords do not match."
+                });
             }
 
-            // Add your actual account registration here.
+            string sqlStatement = user.Sql();
 
-            return RedirectToAction("Login");
+            return Json(new
+            {
+                success = true,
+                message = "Successfully Registered!",
+                fullName = user.FullName,
+                email = user.Email,
+                password = user.Password,
+                confirmPassword = user.ConfirmPassword,
+                sql = sqlStatement
+            });
         }
     }
 }
