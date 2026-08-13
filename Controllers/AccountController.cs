@@ -5,6 +5,7 @@ namespace YourProjectName.Controllers
 {
     public class AccountController : Controller
     {
+        User user = new User();
         // Display Login page
         [HttpGet]
         public IActionResult Login()
@@ -38,6 +39,47 @@ namespace YourProjectName.Controllers
         {
             return View();
         }
+
+        //display select
+        [HttpGet]
+        public IActionResult GetUsersSql()
+        {
+            return Json(new
+            {
+                success = true,
+                message = user._sqlGetTable("User")
+            });
+        }
+
+        [HttpPost]
+        public IActionResult Update(string name, string email, string age, string password)
+        {
+            string sql = $"UPDATE User SET " +
+                         $"Name = '{name}', " +
+                         $"Email = '{email}', " +
+                         $"Age = {age}, " +
+                         $"Password = '{password}' " +
+                         $"WHERE Email = '{email}'";
+
+            return Json(new
+            {
+                success = true,
+                message = sql
+            });
+        }
+
+        [HttpPost]
+        public IActionResult Delete(string email)
+        {
+            string sql = $"DELETE FROM User WHERE Email = '{email}'";
+
+            return Json(new
+            {
+                success = true,
+                message = sql
+            });
+        }
+
 
         // Process AJAX Register form
         [HttpPost]

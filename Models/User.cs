@@ -37,6 +37,8 @@
         //    return
         //        "SELECT * FROM User " + "\n" +
         //        "WHERE Email = '" + Email + "' AND Password = '" + Password + "'";
-        //}
+        //}   }
+
+        public string _sqlGetTable(string tableName) { string sql = $"SELECT * FROM {tableName}"; return sql; }
     }
 }

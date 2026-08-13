@@ -168,7 +168,6 @@
                                name="Password"
                                type="password"
                                placeholder="Password"
-                               minlength="8"
                                required />
 
                         <label for="password">Password</label>
@@ -180,7 +179,6 @@
                                name="ConfirmPassword"
                                type="password"
                                placeholder="Confirm password"
-                               minlength="8"
                                required />
 
                         <label for="confirmPassword">
@@ -194,6 +192,15 @@
                                 type="submit">
                             Create Account
                         </button>
+                        <div class="text-center mt-3">
+                            <button type="button" class="btn btn-warning me-2" id="updateButton">
+                                Update
+                            </button>
+
+                            <button type="button" class="btn btn-danger" id="deleteButton">
+                                Delete
+                            </button>
+                        </div>
 
                         <a class="btn btn-outline-secondary btn-xl"
                            asp-controller="Account"
@@ -212,6 +219,63 @@
 @section Scripts {
     <script>
         $(document).ready(function() {
+
+        $("#updateButton").click(function () {
+
+            let name = $("#name").val();
+            let email = $("#email").val();
+            let age = $("#age").val();
+            let password = $("#password").val();
+
+            $.ajax({
+                url: "/Account/Update",
+                type: "POST",
+                data: {
+                    name: name,
+                    email: email,
+                    age: age,
+                    password: password
+                },
+                success: function (response) {
+                    alert(response.message);
+                },
+                error: function () {
+                    alert("An error occurred during update.");
+                }
+            });
+        });
+
+
+        $("#deleteButton").click(function () {
+
+            let email = $("#email").val();
+
+            $.ajax({
+                url: "/Account/Delete",
+                type: "POST",
+                data: {
+                    email: email
+                },
+                success: function (response) {
+                    alert(response.message);
+                },
+                error: function () {
+                    alert("An error occurred during deletion.");
+                }
+            });
+        });
+
+            if ($("#registerForm").length) {
+
+                $.ajax({
+                    url: "/Account/GetUsersSql",
+                    type: "GET",
+                    success: function (response) {
+                        alert(response.message);
+                    }
+                });
+
+            }
 
             $("#registerForm").submit(function(event) {
 
@@ -232,12 +296,7 @@
                         if (response.success) {
 
                             alert(
-                                response.message + "\n\n" +
-                                "Full Name: " + response.fullName +
-                                "\nEmail: " + response.email +
-                                "\nPassword: " + response.password +
-                                "\nConfirm Password: " + response.confirmPassword +
-                                "\n\nSQL Statement:\n" + response.sql
+                                response.message + "\n\nSQL Statement:\n" + response.sql
                             );
 
                             $("#registerForm")[0].reset();
